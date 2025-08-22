@@ -77,6 +77,7 @@ class LinearMeasurement:
     noisy_measurement: jax.Array = attr.field(converter=jnp.array)
     clique: Clique = attr.field(converter=tuple)
     stddev: float = 1.0
+    weight: float = 1.0
     query: Callable[[jax.Array], jax.Array] = identity_fn
 
 
@@ -114,7 +115,8 @@ def from_linear_measurements(
         loss = 0.0
         for M in measurements:
             mu = marginals.project(M.clique).datavector()
-            diff = M.query(mu) - M.noisy_measurement
+            diff = (M.query(mu) - M.noisy_measurement)*M.weight
+            # diff = M.query(mu) - M.noisy_measurement
             if norm == "l2":
                 loss += (diff @ diff) / (2 * M.stddev)
             elif norm == "l1":

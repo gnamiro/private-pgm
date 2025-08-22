@@ -32,6 +32,7 @@ def message_passing_order(junction_tree: nx.Graph) -> list[tuple[Clique, Clique]
     graph.add_edges_from(edges)
     return list(nx.topological_sort(graph))
 
+import matplotlib.pyplot as plt
 
 def _make_graph(domain: Domain, cliques: Collection[Clique]) -> nx.Graph:
     """Create a graph from the domain and cliques."""
@@ -39,6 +40,17 @@ def _make_graph(domain: Domain, cliques: Collection[Clique]) -> nx.Graph:
     graph.add_nodes_from(domain.attributes)
     for cl in cliques:
         graph.add_edges_from(itertools.combinations(cl, 2))
+    
+    # print("JK:48: Plotting the graph")
+    # plt.figure(figsize=(10, 8))
+    # # # Get names for nodes
+    # labels = {node: str(node) for node in graph.nodes()}
+    # print(labels)
+    # # # Draw the graph with labels
+    # nx.draw(graph, with_labels=True, labels=labels, node_color='skyblue', node_size=2000, font_size=15, font_color='black')
+    # # # Show the plot
+    # plt.savefig("jt_graph.png")
+    # plt.show()
     return graph
 
 

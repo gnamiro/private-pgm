@@ -26,8 +26,9 @@ def MST(data, epsilon, delta):
   cliques = select(data, rho / 3.0, log1)
   log2 = measure(data, cliques, sigma)
   est = estimation.mirror_descent(data.domain, log1+log2, iters=10000)
-  synth = est.synthetic_data()
-  return undo_compress_fn(synth)
+  return est, undo_compress_fn
+  # synth = est.synthetic_data()
+  # return undo_compress_fn(synth)
 
 
 def measure(data, cliques, sigma, weights=None):
@@ -77,10 +78,12 @@ def select(data, rho, measurement_log, cliques=[]):
 
   weights = {}
   candidates = list(itertools.combinations(data.domain.attrs, 2))
+
   for a, b in candidates:
     xhat = est.project([a, b]).datavector()
     x = data.project([a, b]).datavector()
     weights[a, b] = np.linalg.norm(x - xhat, 1)
+    # Remove the collected pairs after iteration
 
   T = nx.Graph()
   T.add_nodes_from(data.domain.attrs)

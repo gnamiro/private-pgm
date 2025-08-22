@@ -176,7 +176,7 @@ class AIM(Mechanism):
 
         return model, synth
 
-
+i = 0
 def default_params():
     """
     Return default parameters to run this program
@@ -184,12 +184,13 @@ def default_params():
     :returns: a dictionary of default parameter settings for each command line argument
     """
     params = {}
-    params["dataset"] = "../data/adult.csv"
-    params["domain"] = "../data/adult-domain.json"
+    params["dataset"] = f"../data/Adult_S_Y/cs={i}/train_label.csv"
+    params["save"] = f"../data/Adult_S_Y/cs={i}/vanilla_mst/aim.csv"
+    params["domain"] = "../data/Adult_S_Y/domain.json"
     params["epsilon"] = 1.0
     params["delta"] = 1e-9
     params["noise"] = "laplace"
-    params["max_model_size"] = 80
+    params["max_model_size"] = 1 #80 
     params["max_iters"] = 1000
     params["degree"] = 2
     params["num_marginals"] = None
@@ -243,10 +244,10 @@ if __name__ == "__main__":
         max_model_size=args.max_model_size,
         max_iters=args.max_iters,
     )
-    model, synth = mech.run(data, workload)
+    model, synth = mech.run(data, workload, num_synth_rows=10**5)
 
-    if args.save is not None:
-        synth.df.to_csv(args.save, index=False)
+    # if args.save is not None:
+    synth.df.to_csv(args.save, index=False)
 
     errors = []
     for proj, wgt in workload:

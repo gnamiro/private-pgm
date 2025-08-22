@@ -9,6 +9,7 @@ import operator
 import chex
 
 Clique: TypeAlias = tuple[str, ...]
+jax.config.update("jax_enable_x64", True)
 
 
 def reverse_clique_mapping(

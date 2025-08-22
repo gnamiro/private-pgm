@@ -160,3 +160,6 @@ class Factor:
 
     def datavector(self, flatten: bool = True) -> jax.Array:
         return self.values.flatten() if flatten else self.values
+
+    def dataprobs(self, flatten: bool = True) -> jax.Array:
+        return self.values.flatten() / self.values.sum() if flatten else self.values / self.values.sum()
